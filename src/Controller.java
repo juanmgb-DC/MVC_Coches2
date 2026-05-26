@@ -1,5 +1,5 @@
 /**
- * Punto de entrada de la aplicación y coordinador del patrón MVC
+ * Punto de entrada de la aplicación y coordinador del MVC
  *
  * <p>Instancia View y el Model, carga datos iniciales
  * de prueba en el parking y lanza el menú interactivo.</p>

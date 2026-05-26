@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 /**
- * Capa de datos de la aplicación (patrón MVC)
+ * Capa de datos de la aplicación
  *
  * <p>Gestiona la colección de coches almacenados en el parking y expone
  * operaciones para crearlos, consultarlos y modificar su estado</p>
@@ -14,7 +14,6 @@ public class Model {
 
     /**
      * Lista que actúa como parking virtual donde se almacenan todos los coches
-     *
      */
     ArrayList<Coche> parking = new ArrayList<>();
 
@@ -71,6 +70,29 @@ public class Model {
         return getCoche(matricula).gasolina;
     }
 
+    /**
+     * Calcula el consumo de gasolina según la velocidad del coche
+     *
+     * <p>A mayor velocidad, mayor consumo de combustible</p>
+     *
+     * @param velocidad velocidad actual del coche
+     * @param metros distancia recorrida
+     * @return litros consumidos
+     */
+    public double calcularConsumo(int velocidad, int metros) {
+
+        double consumo;
+
+        if (velocidad <= 50) {
+            consumo = metros * 0.00005;
+        } else if (velocidad <= 100) {
+            consumo = metros * 0.0001;
+        } else {
+            consumo = metros * 0.0002;
+        }
+
+        return consumo;
+    }
 
     /**
      * Cambia la velocidad actual del coche identificado por su matrícula
@@ -112,6 +134,12 @@ public class Model {
     public double avanzar(String matricula, int metros) {
         Coche coche = getCoche(matricula);
         coche.kilometros += metros / 1000.0;
+        double consumo = calcularConsumo(coche.velocidad, metros);
+        coche.gasolina -= consumo;
+        if (coche.gasolina < 0) {
+            coche.gasolina = 0;
+        }
+        System.out.printf("Gasolina restante: %.2f litros%n", coche.gasolina);
         return coche.kilometros;
     }
 

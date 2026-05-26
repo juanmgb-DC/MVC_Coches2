@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 /**
- * Capa de presentación de la aplicación (patrón MVC)
+ * Capa de presentación de la aplicación
  *
  * <p>Gestiona toda la interacción con el usuario: muestra el menú,
  * recoge las entradas por teclado y presenta los resultados por consola
