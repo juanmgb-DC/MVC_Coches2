@@ -121,14 +121,15 @@ public class Model {
 
     /**
      * Avanza el coche la distancia indicada en metros, acumulando
-     * el recorrido en el contador de kilómetros del coche
+     * el recorrido en el contador de kilómetros del coche. Por otro lado resta
+     * litros de gasolina según la velocidad y la distancia recorrida
      *
      * <p>La conversión se realiza dividiendo los metros entre 1000
      * Ejemplo: avanzar 500 metros suma 0.5 km al contador</p>
      *
      * @param matricula matrícula del coche que va a avanzar
      * @param metros    distancia a recorrer en metros
-     * @return kilómetros totales acumulados tras el avance
+     * @return kilómetros totales acumulados tras el avance y gasolina restante
      * @throws NullPointerException si no existe ningún coche con esa matrícula
      */
     public double avanzar(String matricula, int metros) {
